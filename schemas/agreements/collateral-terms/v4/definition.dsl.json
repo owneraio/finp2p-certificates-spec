@@ -144,26 +144,26 @@
     {
       "type": "manual-resolve-accepted",
       "schema": {
-        "name": "manual-resolve-decision",
+        "name": "manual-resolve-accepted",
         "version": "1",
         "documentReference": {
           "key": "collateral-terms/v4",
           "format": "json-schema"
         }
       },
-      "guard": "agreement.businessState == 'reportProcessing' && event.emitterRole in ['pledger', 'receiver'] && agreement.events.emitterRolesOf(event.referencedEventIds, 'manual-resolve').size() > 0 && !(event.emitterRole in agreement.events.emitterRolesOf(event.referencedEventIds, 'manual-resolve')) && agreement.events.referrerRoles(event.referencedEventIds, 'manual-resolve-accepted').size() == 0"
+      "guard": "agreement.businessState == 'reportProcessing' && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.exists_one(m, agreement.events.existsByIdAndType(m, 'manual-resolve')) && agreement.events.emitterRolesOf(event.referencedEventIds, 'manual-resolve').size() > 0 && !(event.emitterRole in agreement.events.emitterRolesOf(event.referencedEventIds, 'manual-resolve')) && agreement.events.referrerRoles(event.referencedEventIds, 'manual-resolve-accepted').size() == 0"
     },
     {
       "type": "manual-resolve-rejected",
       "schema": {
-        "name": "manual-resolve-decision",
+        "name": "manual-resolve-rejected",
         "version": "1",
         "documentReference": {
           "key": "collateral-terms/v4",
           "format": "json-schema"
         }
       },
-      "guard": "agreement.businessState == 'reportProcessing' && event.emitterRole in ['pledger', 'receiver'] && agreement.events.emitterRolesOf(event.referencedEventIds, 'manual-resolve').size() > 0 && !(event.emitterRole in agreement.events.emitterRolesOf(event.referencedEventIds, 'manual-resolve')) && agreement.events.referrerRoles(event.referencedEventIds, 'manual-resolve-accepted').size() == 0"
+      "guard": "agreement.businessState == 'reportProcessing' && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.exists_one(m, agreement.events.existsByIdAndType(m, 'manual-resolve')) && agreement.events.emitterRolesOf(event.referencedEventIds, 'manual-resolve').size() > 0 && !(event.emitterRole in agreement.events.emitterRolesOf(event.referencedEventIds, 'manual-resolve')) && agreement.events.referrerRoles(event.referencedEventIds, 'manual-resolve-accepted').size() == 0"
     },
     {
       "type": "coverage-recheck",
