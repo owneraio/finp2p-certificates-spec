@@ -28,7 +28,7 @@
           "description": "The wallet address on that chain."
         }
       },
-      "description": "Optional, on a trade-affirmed only. The affirming party's own wallet on the collateral platform, for this trade only. Set once and never changed. Each party names its own; an organization holding both parties affirms once per party, each with its own wallet. When absent, the party's first wallet in the pair's address book on the platform's chain applies, else there is none."
+      "description": "Optional, on a trade-affirmed only. The affirming party's own wallet on the collateral platform, for this trade only. Set once and never changed. Each party names its own; an organization holding both parties affirms once per party, each with its own wallet. When absent, the party's default from the pair's address book on the platform's chain applies: the trade investor's own wallet, else the side's wallet that names no investor, else there is none."
     }
   },
   "required": [],
