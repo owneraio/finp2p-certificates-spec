@@ -86,20 +86,19 @@
     },
     "collateralPlatform": {
       "type": "object",
-      "description": "The platform that holds a controlled trade's collateral, when it is not the container's own ledger accounts. The pair must settle in controlled mode. The bound agent's router opens each trade's account on it, else the pledger's. No ledger is named: the router that opens an account uses the ledger it binds the trade's lines on the platform's chain to.",
+      "description": "Where a controlled trade's collateral is held: in a collateral account on a platform (account), or in the trade's agreement container on the router's own ledger accounts (container). Required when the pair's mode is controlled, and when any of its trades settles in controlled mode, so that where the collateral goes is always stated, never inferred from a missing field. An account pair must settle in controlled mode; the bound agent's router opens each trade's account on the platform, else the pledger's. No ledger is named: the router that opens an account uses the ledger it binds the trade's lines on the platform's chain to.",
       "additionalProperties": false,
       "required": [
-        "kind",
-        "network",
-        "standard"
+        "kind"
       ],
       "properties": {
         "kind": {
           "type": "string",
           "enum": [
-            "account"
+            "account",
+            "container"
           ],
-          "description": "account: for each trade the bound agent's router (else the pledger's) opens a collateral account on the platform by creating the trade's basket token under the platform's ledger standard; the pledger moves the lines into that account, and the token's issue to the pledger has the platform count them."
+          "description": "account: for each trade the bound agent's router (else the pledger's) opens a collateral account on the platform by creating the trade's basket token under the platform's ledger standard; the pledger moves the lines into that account, and the token's issue to the pledger has the platform count them. network and standard are required. container: each controlled trade's collateral moves into the trade's agreement container, held in router accounts on the ledger of its lines; the trade's basket token is created over the container. No other field is allowed."
         },
         "network": {
           "type": "string",
@@ -125,7 +124,42 @@
           "type": "object",
           "description": "The platform plugin's own settings (e.g. a grace buffer, price and haircut contexts), passed through untouched when the account is created."
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "account"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "network",
+              "standard"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "container"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "network": false,
+              "standard": false,
+              "currency": false,
+              "collateralAgreementAddress": false,
+              "parameters": false
+            }
+          }
+        }
+      ]
     },
     "addressBook": {
       "type": "object",
@@ -195,6 +229,51 @@
     "lender",
     "eligibleAssets",
     "haircutConvention"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "collateralMode"
+        ],
+        "properties": {
+          "collateralMode": {
+            "const": "controlled"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "collateralPlatform"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "collateralPlatform"
+        ],
+        "properties": {
+          "collateralPlatform": {
+            "properties": {
+              "kind": {
+                "const": "account"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "collateralMode"
+        ],
+        "properties": {
+          "collateralMode": {
+            "const": "controlled"
+          }
+        }
+      }
+    }
   ],
   "additionalProperties": false
 }
