@@ -49,10 +49,9 @@
       "type": "string",
       "enum": [
         "lender-account",
-        "segregated",
         "controlled"
       ],
-      "description": "Where the collateral sits for the term: delivered into the receiver's account by the loan plan (lender-account), held on the pledger's account with the receiver as beneficiary (segregated), or moved into the trade's provisioned container (controlled, the basket shape)."
+      "description": "Where the collateral sits for the term: delivered into the receiver's account by the loan plan (lender-account), or moved into the trade's provisioned container (controlled, the basket shape)."
     },
     "collateralPlatform": {
       "type": "object",
