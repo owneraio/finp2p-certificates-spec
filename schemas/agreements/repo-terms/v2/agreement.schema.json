@@ -78,7 +78,6 @@
       "type": "string",
       "enum": [
         "lender-account",
-        "segregated",
         "controlled",
         "external"
       ],
@@ -164,7 +163,7 @@
     "addressBook": {
       "type": "object",
       "additionalProperties": false,
-      "description": "The parties' wallet addresses per chain, shared on the agreement like their finIds and consented with the terms. Address book data only: no custody is implied. It is the fallback for a trade's wallets: a trade side that names no wallet of its own uses the first wallet of that side on the platform's chain. On a platform pair the borrower's wallet for a trade owns its collateral account and is bound to its basket asset so leg 2 pays it back; the lender's wallet is bound so leg 1 pays it.",
+      "description": "The parties' wallet addresses per chain, shared on the agreement like their finIds and consented with the terms. Address book data only: no custody is implied. It is the fallback for a trade's wallets: a trade side that names no wallet of its own uses its investor's first wallet on the platform's chain, else the side's first wallet on that chain that names no investor. On a platform pair the borrower's wallet for a trade owns its collateral account and is bound to its basket asset so leg 2 pays it back; the lender's wallet is bound so leg 1 pays it.",
       "properties": {
         "borrower": {
           "type": "array",
@@ -186,6 +185,11 @@
                 "minLength": 1,
                 "maxLength": 128,
                 "description": "The party's wallet address on that chain."
+              },
+              "finId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The investor this wallet belongs to, one of the side's investors. A trade whose investor on this side has a wallet of its own on the chain uses it; a wallet naming no investor serves every other investor of the side."
               }
             }
           },
@@ -211,6 +215,11 @@
                 "minLength": 1,
                 "maxLength": 128,
                 "description": "The party's wallet address on that chain."
+              },
+              "finId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The investor this wallet belongs to, one of the side's investors. A trade whose investor on this side has a wallet of its own on the chain uses it; a wallet naming no investor serves every other investor of the side."
               }
             }
           },

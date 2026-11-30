@@ -307,7 +307,7 @@
     },
     {
       "type": "execution-updated",
-      "description": "A party reports how the execution moved: a leg completed or failed, or the plan reset to an earlier instruction and running again. One per leg of whatever runs the trade, one loan intent today or two DvPs later; the facade decides who reports which leg. A reset also cites the open exceptions on the trade it answers, which resolves them.",
+      "description": "A party reports how the execution moved: a leg completed or failed, or the plan reset to an earlier instruction and running again. One per leg of whatever runs the trade, one loan intent today or two DvPs later; the facade decides who reports which leg. A reset, which only the pledger reports, also cites the open exceptions on the trade it answers, which resolves them.",
       "schema": {
         "name": "execution-update",
         "version": "1",
@@ -316,7 +316,7 @@
           "format": "json-schema"
         }
       },
-      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.exists_one(t, agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed'])) && event.referencedEventIds.all(t, (agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(t, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.isReferencedBy(t, 'execution-started')) || (agreement.events.existsByIdAndType(t, 'exception') && !agreement.events.isReferencedBy(t, ['manual-resolve-accepted', 'collateral-accepted', 'execution-updated', 'posting-retry']) && event.referencedEventIds.exists(s, agreement.events.findReferrers(s, 'exception').exists(x, x.id == t))))"
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.exists_one(t, agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed'])) && event.referencedEventIds.all(t, (agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(t, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.isReferencedBy(t, 'execution-started')) || (event.emitterRole == 'pledger' && agreement.events.existsByIdAndType(t, 'exception') && !agreement.events.isReferencedBy(t, ['manual-resolve-accepted', 'collateral-accepted', 'execution-updated', 'posting-retry']) && event.referencedEventIds.exists(s, agreement.events.findReferrers(s, 'exception').exists(x, x.id == t))))"
     },
     {
       "type": "execution-awaiting",
