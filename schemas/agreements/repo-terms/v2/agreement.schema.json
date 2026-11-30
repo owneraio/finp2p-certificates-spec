@@ -78,7 +78,6 @@
       "type": "string",
       "enum": [
         "lender-account",
-        "segregated",
         "controlled",
         "external"
       ],
