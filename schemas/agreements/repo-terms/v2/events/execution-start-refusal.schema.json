@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/execution-start-refusal.schema.json",
+  "title": "Execution Start Refusal",
+  "description": "execution-start-refusal/v2: the document an execution-start-refused event carries. The pledger records that the node refused to start the trade's approved execution under the plan execution-started named, and that no plan runs it. The trade can then be cancelled.",
+  "type": "object",
+  "properties": {
+    "orchestrationPlanId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "code": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "orchestrationPlanId",
+    "reason"
+  ],
+  "additionalProperties": false
+}
