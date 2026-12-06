@@ -15,15 +15,30 @@
       "minLength": 1,
       "description": "The cash lender (receiver role, B; the agreement owner): the lending investor's finId, or the org id of the receiver. Every trade's receiver account must match it, as for borrower."
     },
-    "cashAssetId": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Optional. Informational only: the pair does not lock its trades to one cash asset. Each trade names its cash on its purchase and repurchase prices, and the receiver affirms it per trade."
-    },
-    "cashCurrency": {
-      "type": "string",
-      "pattern": "^[A-Z]{3}$",
-      "description": "ISO 4217 code of the cash the pair settles in, consented with the terms. A venue checks a booking's currency against it, since it may not see the cash asset itself."
+    "cashAssets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "FinP2P asset id of the cash."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217 code of the cash."
+          }
+        },
+        "required": [
+          "assetId",
+          "currency"
+        ],
+        "additionalProperties": false
+      },
+      "description": "The cash assets the pair's trades settle in, consented with the terms, each with its currency. A trade names one of them on both prices and both settlement accounts. An asset is listed once, and a currency once, so a venue that knows only the currency of a booking finds its asset here; the facade refuses a list that repeats either. Fixed for the pair's life."
     },
     "eligibleAssets": {
       "type": "array",
@@ -236,6 +251,7 @@
   "required": [
     "borrower",
     "lender",
+    "cashAssets",
     "eligibleAssets",
     "haircutConvention"
   ],

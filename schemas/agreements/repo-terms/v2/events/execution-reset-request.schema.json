@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/execution-reset-request.schema.json",
+  "title": "Execution Reset Request",
+  "description": "execution-reset-request/v2: the document an execution-reset-requested event carries. A party asks for the trade's halted loan plan to run again from an earlier instruction; the pledger's router proposes the reset to the plan's participants and reports it with execution-updated once it ran.",
+  "type": "object",
+  "properties": {
+    "targetSequence": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The instruction the plan runs again from."
+    },
+    "fromSequence": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The instruction the plan stopped at; the target when omitted."
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "targetSequence"
+  ],
+  "additionalProperties": false
+}

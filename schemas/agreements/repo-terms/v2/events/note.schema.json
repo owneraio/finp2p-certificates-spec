@@ -44,6 +44,31 @@
         "status"
       ],
       "additionalProperties": false
+    },
+    "executionPlanId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "On trade-blocked: the plan the stopped or pending step concerns: a line's movement, a return, the loan, a basket token's issue or redemption."
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "On trade-blocked: the asset the step concerns: a collateral line, or the trade's basket asset."
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "On trade-blocked: the operation that stopped, as trade-resumed names it (basket-create, basket-issue, basket-redemption, return <assetId>, ...)."
+    },
+    "ledgerCode": {
+      "type": "string",
+      "minLength": 1,
+      "description": "On trade-blocked: the ledger adapter's or the router's own error code, when the failure carried one (7312 for an operator action the ledger requires)."
+    },
+    "ledgerMessage": {
+      "type": "string",
+      "minLength": 1,
+      "description": "On trade-blocked: the ledger adapter's or the router's own error message, as it answered it."
     }
   },
   "required": [],
