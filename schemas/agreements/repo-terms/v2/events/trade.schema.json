@@ -10,6 +10,11 @@
       "minLength": 1,
       "description": "Venue or app reference of the trade."
     },
+    "replacesTradeId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The trade this one is booked in place of: a trade of the same pair that the receiver cancelled after the pledger's loan failure (an exception with code loan-failed), usually with new dates. Only the receiver books a replacement, and a trade is replaced once; the facade checks both."
+    },
     "agreementVersion": {
       "type": "integer",
       "minimum": 1,
@@ -26,7 +31,7 @@
         "assetId": {
           "type": "string",
           "minLength": 1,
-          "description": "FinP2P asset id of the currency."
+          "description": "FinP2P asset id of the cash: one of the pair's cashAssets, the same on both prices."
         }
       },
       "required": [
@@ -47,7 +52,7 @@
         "assetId": {
           "type": "string",
           "minLength": 1,
-          "description": "FinP2P asset id of the currency."
+          "description": "FinP2P asset id of the cash: one of the pair's cashAssets, the same on both prices."
         }
       },
       "required": [
@@ -137,7 +142,7 @@
             "assetId": {
               "type": "string",
               "minLength": 1,
-              "description": "FinP2P asset id of the cash this side settles on."
+              "description": "FinP2P asset id of the cash this side settles on: the trade's cash, as its prices name it."
             }
           },
           "required": [
@@ -164,7 +169,7 @@
             "assetId": {
               "type": "string",
               "minLength": 1,
-              "description": "FinP2P asset id of the cash this side settles on."
+              "description": "FinP2P asset id of the cash this side settles on: the trade's cash, as its prices name it."
             }
           },
           "required": [

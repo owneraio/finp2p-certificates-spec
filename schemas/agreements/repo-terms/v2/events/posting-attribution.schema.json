@@ -33,6 +33,14 @@
       "enum": [
         "settlement"
       ]
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "router",
+        "manual"
+      ],
+      "description": "Who moved the line: router, a movement the router ran under executionPlanId; manual, a movement a person made outside the router and recorded (POST .../trades/{tradeId}/recovery). A manual movement counts as done once recorded; a router's once its attribution-completed reports it completed."
     }
   },
   "required": [

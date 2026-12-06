@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/basket-request.schema.json",
+  "title": "Basket Request",
+  "description": "basket-request/v2: the document a basket-requested event carries. The controller of the trade's basket records the basket asset it is about to create, under its pinned id, before it asks the ledger for it, so a trade that ends while the creation runs still has a basket on the log to close.",
+  "type": "object",
+  "properties": {
+    "basketAssetId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The basket asset's pinned id: a creation sent again asks for the same asset."
+    },
+    "chainId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The network the asset is created on, as CAIP-2."
+    },
+    "collateralAgreementAddress": {
+      "type": "string",
+      "minLength": 1,
+      "description": "On a pair that names its collateral agreement: the agreement the creation takes."
+    }
+  },
+  "required": [
+    "basketAssetId"
+  ],
+  "additionalProperties": false
+}
