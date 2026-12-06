@@ -31,7 +31,7 @@
         "assetId": {
           "type": "string",
           "minLength": 1,
-          "description": "FinP2P asset id of the currency."
+          "description": "FinP2P asset id of the cash: one of the pair's cashAssets, the same on both prices."
         }
       },
       "required": [
@@ -52,7 +52,7 @@
         "assetId": {
           "type": "string",
           "minLength": 1,
-          "description": "FinP2P asset id of the currency."
+          "description": "FinP2P asset id of the cash: one of the pair's cashAssets, the same on both prices."
         }
       },
       "required": [
@@ -142,7 +142,7 @@
             "assetId": {
               "type": "string",
               "minLength": 1,
-              "description": "FinP2P asset id of the cash this side settles on."
+              "description": "FinP2P asset id of the cash this side settles on: the trade's cash, as its prices name it."
             }
           },
           "required": [
@@ -169,7 +169,7 @@
             "assetId": {
               "type": "string",
               "minLength": 1,
-              "description": "FinP2P asset id of the cash this side settles on."
+              "description": "FinP2P asset id of the cash this side settles on: the trade's cash, as its prices name it."
             }
           },
           "required": [
