@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/trade-cancellation.schema.json",
   "title": "Trade Cancellation",
-  "description": "trade-cancellation/v2: the document a trade-cancelled event carries. Admissible until the trade's execution starts, approved or not. Once the pledger raised its loan failure (an exception with code loan-failed), only the receiver may cancel the trade, and may then book another in its place (replacesTradeId on the new trade). The guard decides, the reason is for the audit trail.",
+  "description": "trade-cancellation/v2: the document a trade-cancelled event carries. On v2 every cancellation is a request (trade-cancel-requested) that every other participating organization approves; the requester writes trade-cancelled once they all did, citing the trade and the request. Admissible until the trade's execution starts, or after the pledger's loan failure, which a receiver's request can then end and book another trade in its place (replacesTradeId on the new trade). The guard decides, the reason is for the audit trail.",
   "type": "object",
   "properties": {
     "reason": {
