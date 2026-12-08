@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/trade-cancel-request.schema.json",
+  "title": "Trade Cancel Request",
+  "description": "trade-cancel-request/v2: the document a trade-cancel-requested event carries. Any participant but an observer asks for a trade to be cancelled, the venue included; every other participating organization answers once, whatever roles it holds, and the venue never answers. The event cites the trade, and may also cite the open exception, block or overdue it is about. The guards decide; the reason is for the audit trail and for the people who answer.",
+  "type": "object",
+  "properties": {
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}
