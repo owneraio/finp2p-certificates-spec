@@ -398,7 +398,7 @@
     },
     {
       "type": "trade-cancelled",
-      "description": "A party or the venue cancels a trade until its execution starts, approved or not. Once the pledger raised its exception that the loan could not be created or started, only the receiver may cancel the trade, and may then book another one with new dates in its place. This closes the trade.",
+      "description": "The requester ends a trade whose cancel request every other participating organization approved, citing the trade and the request. A trade is cancelled no other way: a request is admissible until the trade's execution starts, or once the pledger raised its exception that the loan could not be created or started, after which a receiver's cancelled trade may be booked again with new dates. This closes the trade.",
       "schema": {
         "name": "trade-cancellation",
         "version": "1",
@@ -407,7 +407,46 @@
           "format": "json-schema"
         }
       },
-      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver', 'venue'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(t, agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(t, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && ((!agreement.events.isReferencedBy(t, 'execution-started') && !agreement.events.findReferrers(t, 'exception').exists(lf, lf.emitterRole == 'pledger')) || (event.emitterRole == 'receiver' && agreement.events.findReferrers(t, 'exception').exists(lf, lf.emitterRole == 'pledger'))))"
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver', 'agent', 'valuation-engine', 'calculation-agent', 'venue'] && event.referencedEventIds.size() == 2 && agreement.events.findByType(['trade-booked', 'trade-proposed']).exists(t, event.referencedEventIds.exists(q, q == t.id) && !agreement.events.isReferencedBy(t.id, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.findReferrers(t.id, 'trade-cancel-requested').exists(r, event.referencedEventIds.exists(q, q == r.id) && !agreement.events.isReferencedBy(r.id, 'trade-cancel-rejected') && agreement.outstandingAnswers(r.id, 'trade-cancel-approved', ['pledger', 'receiver', 'agent', 'valuation-engine', 'calculation-agent']) == 0))"
+    },
+    {
+      "type": "trade-cancel-requested",
+      "description": "Any participant but an observer asks for a trade to be cancelled, the venue included, citing the trade and, when it is about one, the open exception, block or overdue. Every other participating organization answers once, whatever roles it holds; the venue never answers. Admissible until the trade's execution starts, or once the pledger raised its loan failure; one request is pending per trade at a time.",
+      "schema": {
+        "name": "trade-cancel-request",
+        "version": "1",
+        "documentReference": {
+          "key": "repo-terms/v2",
+          "format": "json-schema"
+        }
+      },
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver', 'agent', 'valuation-engine', 'calculation-agent', 'venue'] && event.referencedEventIds.size() > 0 && event.referencedEventIds.size() <= 2 && agreement.events.findByType(['trade-booked', 'trade-proposed']).exists(t, event.referencedEventIds[0] == t.id && !agreement.events.isReferencedBy(t.id, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && (!agreement.events.isReferencedBy(t.id, 'execution-started') || agreement.events.findReferrers(t.id, 'exception').exists(lf, lf.emitterRole == 'pledger')) && !agreement.events.findReferrers(t.id, 'trade-cancel-requested').exists(r, !agreement.events.isReferencedBy(r.id, ['trade-cancel-rejected', 'trade-cancelled']))) && event.referencedEventIds.all(i, i == event.referencedEventIds[0] || agreement.events.allExistByIdAndType(i, ['exception', 'trade-blocked']))"
+    },
+    {
+      "type": "trade-cancel-approved",
+      "description": "A participating organization approves a pending cancel request, once, whatever roles it holds. Once every organization but the requester's has approved, the requester cancels the trade.",
+      "schema": {
+        "name": "trade-cancel-decision",
+        "version": "1",
+        "documentReference": {
+          "key": "repo-terms/v2",
+          "format": "json-schema"
+        }
+      },
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver', 'agent', 'valuation-engine', 'calculation-agent'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(r, agreement.events.existsByIdAndType(r, 'trade-cancel-requested') && !agreement.events.isReferencedBy(r, ['trade-cancel-rejected', 'trade-cancelled']) && agreement.events.findByType(['trade-booked', 'trade-proposed']).exists(t, !agreement.events.isReferencedBy(t.id, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.findReferrers(t.id, 'trade-cancel-requested').exists(q, q.id == r)) && agreement.owesAnswer(event, r, ['trade-cancel-approved', 'trade-cancel-rejected'], ['pledger', 'receiver', 'agent', 'valuation-engine', 'calculation-agent']))"
+    },
+    {
+      "type": "trade-cancel-rejected",
+      "description": "A participating organization rejects a pending cancel request, with the reason. One rejection declines it: the trade carries on, back to whatever stopped it, and a new request may follow.",
+      "schema": {
+        "name": "trade-cancel-decision",
+        "version": "1",
+        "documentReference": {
+          "key": "repo-terms/v2",
+          "format": "json-schema"
+        }
+      },
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver', 'agent', 'valuation-engine', 'calculation-agent'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(r, agreement.events.existsByIdAndType(r, 'trade-cancel-requested') && !agreement.events.isReferencedBy(r, ['trade-cancel-rejected', 'trade-cancelled']) && agreement.events.findByType(['trade-booked', 'trade-proposed']).exists(t, !agreement.events.isReferencedBy(t.id, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.findReferrers(t.id, 'trade-cancel-requested').exists(q, q.id == r)) && agreement.owesAnswer(event, r, ['trade-cancel-approved', 'trade-cancel-rejected'], ['pledger', 'receiver', 'agent', 'valuation-engine', 'calculation-agent']))"
     },
     {
       "type": "trade-blocked",

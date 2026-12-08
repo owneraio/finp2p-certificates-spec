@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/trade-cancel-decision.schema.json",
+  "title": "Trade Cancel Decision",
+  "description": "trade-cancel-decision/v2: the document trade-cancel-approved and trade-cancel-rejected carry, citing the request they answer. One answer per participating organization, whatever roles it holds: a reactor may approve by policy, otherwise a person decides. One rejection declines the request. The reason is for the audit trail.",
+  "type": "object",
+  "properties": {
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}
