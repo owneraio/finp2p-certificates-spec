@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/trade-resumption.schema.json",
+  "title": "Trade Resumption",
+  "description": "trade-resumption/v2: the document a trade-resumed event carries. A person fixed what stopped the trade's operations; every router gives each operation of the trade it stopped one more attempt. The reason is for the audit trail; operations names what the person meant to resume, and is empty when every stopped operation resumes.",
+  "type": "object",
+  "properties": {
+    "reason": {
+      "type": "string"
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

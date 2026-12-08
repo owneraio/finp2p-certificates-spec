@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/exception.schema.json",
   "title": "Exception",
-  "description": "exception/v2: the document an exception event carries. A party declares that what a trade needs cannot complete as it stands: the receiver on a declaration of the collateral its check refuses, or on a trade whose execution failed; the pledger on a posting whose movement failed and that it will not move again on its own. The event cites the declaration, the trade or the posting. The exception never changes on the log; it is resolved by what cites it afterwards: the receiver's acceptance of a corrected declaration or of the collateral, the pledger's report of a reset plan, the pledger's retry of the line, or an accepted manual resolve. One exception may name several lines or legs, so the counterparty answers the whole finding once.",
+  "description": "exception/v2: the document an exception event carries. A party declares that what a trade needs cannot complete as it stands: the receiver on a declaration of the collateral its check refuses, or on a trade whose execution failed; the pledger on a posting whose movement failed and that it will not move again on its own, or once on a trade whose loan it could not create or start, before anything ran (loan-failed). The event cites the declaration, the trade or the posting. The exception never changes on the log; it is resolved by what cites it afterwards: the receiver's acceptance of a corrected declaration or of the collateral, the pledger's report of a reset plan, the pledger's retry of the line, or an accepted manual resolve. A loan failure is answered only by the trade's end: the receiver defaults the trade, or cancels it and may book another with new dates. One exception may name several lines or legs, so the counterparty answers the whole finding once.",
   "type": "object",
   "properties": {
     "exceptionId": {
@@ -26,8 +26,8 @@
     },
     "code": {
       "type": "string",
-      "enum": ["collateral-incomplete", "collateral-incorrect", "posting-failed", "execution-failed"],
-      "description": "What kind of finding this is. collateral-incomplete: booked lines are short, posting the rest fixes it. collateral-incorrect: a line arrived that was not booked, a movement went elsewhere or did not complete. posting-failed: the movements of a line into the container kept failing, and the pledger moves it again only once it retries. execution-failed: a leg of the execution failed."
+      "enum": ["collateral-incomplete", "collateral-incorrect", "posting-failed", "execution-failed", "loan-failed"],
+      "description": "What kind of finding this is. collateral-incomplete: booked lines are short, posting the rest fixes it. collateral-incorrect: a line arrived that was not booked, a movement went elsewhere or did not complete. posting-failed: the movements of a line into the container kept failing, and the pledger moves it again only once it retries. execution-failed: a leg of the execution failed. loan-failed: the pledger could not create or start the trade's loan, its times having passed or the node having refused it, and nothing ran; only the pledger raises it, on the trade."
     },
     "blame": {
       "type": "string",
@@ -63,6 +63,11 @@
           "found": {
             "type": "string",
             "description": "What the raiser found."
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The node's own error code, on a loan failure the node refused."
           },
           "message": {
             "type": "string",

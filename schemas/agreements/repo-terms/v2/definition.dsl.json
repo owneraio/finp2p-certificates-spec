@@ -124,6 +124,19 @@
       "guard": "agreement.businessState == 'active' && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(d, agreement.events.existsByIdAndType(d, 'container-declared') && !agreement.events.isReferencedBy(d, 'container-provisioned'))"
     },
     {
+      "type": "basket-requested",
+      "description": "The controller of a trade's basket records the basket asset it is about to create, before it asks the ledger for it. Once the asset is created, basket-registered records it; a request whose asset never registers is closed by basket-closed.",
+      "schema": {
+        "name": "basket-request",
+        "version": "1",
+        "documentReference": {
+          "key": "repo-terms/v2",
+          "format": "json-schema"
+        }
+      },
+      "guard": "agreement.businessState == 'active' && !(agreement.events.lastByType(['default-notice', 'default-revocation']).exists(n, n.eventType == 'default-notice')) && event.emitterRole in ['pledger', 'receiver', 'agent'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(t, agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(t, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && (agreement.events.outstandingRoles(t, 'trade-affirmed', ['pledger', 'receiver']).size() == 0) && !agreement.events.isReferencedBy(t, ['basket-requested', 'basket-registered']))"
+    },
+    {
       "type": "basket-registered",
       "description": "Registers the quantity-1 basket asset that stands for a trade's collateral, and the account behind it: a collateral platform's account the agent opened, the token issued over a ledger container, or a calculation agent's external basket.",
       "schema": {
@@ -190,7 +203,7 @@
     },
     {
       "type": "exception",
-      "description": "A party declares that what a trade needs cannot complete as it stands: the receiver on a declaration of the collateral its check refuses (lines short, a line that was not booked, a movement that went elsewhere), or on a trade whose execution failed; the pledger on a posting whose movement failed and that it will not move again on its own. It cites the declaration, the trade or the posting, one exception per posting. It stays open until what fixes it cites it: the receiver's acceptance of a corrected declaration or of the collateral, the pledger's report of a reset plan, the pledger's retry of the line, or an accepted manual resolve. While an exception on a trade or on its declarations is open the trade does not settle; one on a posting holds only that line's movements.",
+      "description": "A party declares that what a trade needs cannot complete as it stands: the receiver on a declaration of the collateral its check refuses (lines short, a line that was not booked, a movement that went elsewhere), or on a trade whose execution failed; the pledger on a posting whose movement failed and that it will not move again on its own, or once on a trade whose loan it could not create or start, its times having passed or the node having refused it, before anything ran (loan-failed). It cites the declaration, the trade or the posting, one exception per posting. It stays open until what fixes it cites it: the receiver's acceptance of a corrected declaration or of the collateral, the pledger's report of a reset plan, the pledger's retry of the line, or an accepted manual resolve. A loan failure is answered by the receiver alone, by hand: it defaults the trade, or cancels it and may book another with new dates; nothing else resolves it. While an exception on a trade or on its declarations is open the trade does not settle; one on a posting holds only that line's movements.",
       "schema": {
         "name": "exception",
         "version": "1",
@@ -199,11 +212,11 @@
           "format": "json-schema"
         }
       },
-      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver', 'valuation-engine'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(s, (agreement.events.existsByIdAndType(s, 'trade-collateralised') && !(agreement.events.isReferencedBy(s, 'collateral-accepted') || agreement.events.findReferrers(s, 'exception').exists(x, agreement.events.isReferencedBy(x.id, 'manual-resolve-accepted')))) || (agreement.events.allExistByIdAndType(s, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(s, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.isReferencedBy(s, 'execution-started')) || (agreement.events.existsByIdAndType(s, 'posting-attribution') && agreement.events.isReferencedBy(s, 'attribution-completed') && !agreement.events.isReferencedBy(s, 'exception') && agreement.events.findByType(['trade-booked', 'trade-proposed']).exists(ot, !agreement.events.isReferencedBy(ot.id, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.findReferrers(ot.id, 'posting-attribution').exists(op, op.id == s))))"
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver', 'valuation-engine'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(s, (agreement.events.existsByIdAndType(s, 'trade-collateralised') && !(agreement.events.isReferencedBy(s, 'collateral-accepted') || agreement.events.findReferrers(s, 'exception').exists(x, agreement.events.isReferencedBy(x.id, 'manual-resolve-accepted')))) || (agreement.events.allExistByIdAndType(s, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(s, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && ((event.emitterRole == 'pledger' && !agreement.events.isReferencedBy(s, 'execution-updated') && !agreement.events.findReferrers(s, 'exception').exists(lf, lf.emitterRole == 'pledger')) || (event.emitterRole != 'pledger' && agreement.events.isReferencedBy(s, 'execution-started')))) || (agreement.events.existsByIdAndType(s, 'posting-attribution') && agreement.events.isReferencedBy(s, 'attribution-completed') && !agreement.events.isReferencedBy(s, 'exception') && agreement.events.findByType(['trade-booked', 'trade-proposed']).exists(ot, !agreement.events.isReferencedBy(ot.id, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.findReferrers(ot.id, 'posting-attribution').exists(op, op.id == s))))"
     },
     {
       "type": "manual-resolve",
-      "description": "A party asks to resolve open exceptions without anything more moving on the platform, because the parties settled the matter between themselves or it no longer stands. It cites every exception it answers. The counterparty accepts or rejects it; nothing is resolved until it is accepted, and a rejection leaves the exceptions open for another request or a fix.",
+      "description": "A party asks to resolve open exceptions without anything more moving on the platform, because the parties settled the matter between themselves or it no longer stands. It cites every exception it answers, never a loan failure, which only the trade's default or cancel answers. The counterparty accepts or rejects it; nothing is resolved until it is accepted, and a rejection leaves the exceptions open for another request or a fix.",
       "schema": {
         "name": "manual-resolve",
         "version": "1",
@@ -212,7 +225,7 @@
           "format": "json-schema"
         }
       },
-      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.size() > 0 && event.referencedEventIds.all(x, agreement.events.existsByIdAndType(x, 'exception') && !agreement.events.isReferencedBy(x, ['manual-resolve-accepted', 'collateral-accepted', 'execution-updated', 'posting-retry']))"
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.size() > 0 && event.referencedEventIds.all(x, agreement.events.existsByIdAndType(x, 'exception') && !agreement.events.isReferencedBy(x, ['manual-resolve-accepted', 'collateral-accepted', 'execution-updated', 'posting-retry']) && !agreement.events.findByType(['trade-booked', 'trade-proposed']).exists(lt, agreement.events.findReferrers(lt.id, 'exception').exists(lf, lf.id == x && lf.emitterRole == 'pledger')))"
     },
     {
       "type": "manual-resolve-accepted",
@@ -319,6 +332,19 @@
       "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.exists_one(t, agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed'])) && event.referencedEventIds.all(t, (agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(t, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.isReferencedBy(t, 'execution-started')) || (event.emitterRole == 'pledger' && agreement.events.existsByIdAndType(t, 'exception') && !agreement.events.isReferencedBy(t, ['manual-resolve-accepted', 'collateral-accepted', 'execution-updated', 'posting-retry']) && event.referencedEventIds.exists(s, agreement.events.findReferrers(s, 'exception').exists(x, x.id == t))))"
     },
     {
+      "type": "execution-reset-requested",
+      "description": "A party asks for the trade's halted loan plan to run again from an earlier instruction. The pledger's router proposes the reset to the plan's participants and reports it with execution-updated once it ran.",
+      "schema": {
+        "name": "execution-reset-request",
+        "version": "1",
+        "documentReference": {
+          "key": "repo-terms/v2",
+          "format": "json-schema"
+        }
+      },
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(t, agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(t, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.isReferencedBy(t, 'execution-started') && !agreement.events.findReferrers(t, 'exception').exists(lf, lf.emitterRole == 'pledger'))"
+    },
+    {
       "type": "execution-awaiting",
       "description": "A party reports that the execution is waiting between two legs, inside one plan or between two plans the facade times.",
       "schema": {
@@ -359,7 +385,7 @@
     },
     {
       "type": "trade-defaulted",
-      "description": "The receiver records the close-out amount it claims on a trade that defaulted. This closes the trade.",
+      "description": "The receiver records the close-out amount it claims on a trade that defaulted: once its execution started, or once the pledger raised its exception that the loan could not be created or started. This closes the trade.",
       "schema": {
         "name": "trade-default",
         "version": "1",
@@ -368,11 +394,11 @@
           "format": "json-schema"
         }
       },
-      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole == 'receiver' && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(t, agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(t, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.isReferencedBy(t, 'execution-started'))"
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole == 'receiver' && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(t, agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(t, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && (agreement.events.isReferencedBy(t, 'execution-started') || agreement.events.findReferrers(t, 'exception').exists(lf, lf.emitterRole == 'pledger')))"
     },
     {
       "type": "trade-cancelled",
-      "description": "A party or the venue cancels a trade until the receiver approves an execution proposal. In close-out, a trade whose approved execution never started can still be cancelled, since it can no longer start. This closes the trade.",
+      "description": "A party or the venue cancels a trade until its execution starts, approved or not. Once the pledger raised its exception that the loan could not be created or started, only the receiver may cancel the trade, and may then book another one with new dates in its place. This closes the trade.",
       "schema": {
         "name": "trade-cancellation",
         "version": "1",
@@ -381,13 +407,26 @@
           "format": "json-schema"
         }
       },
-      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver', 'venue'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(t, agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(t, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && (!agreement.events.findReferrers(t, 'execution-proposal').exists(p, agreement.events.isReferencedBy(p.id, 'execution-proposal-approval')) || (agreement.businessState == 'closingOut' && !agreement.events.isReferencedBy(t, 'execution-started'))))"
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver', 'venue'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(t, agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed']) && !agreement.events.isReferencedBy(t, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && ((!agreement.events.isReferencedBy(t, 'execution-started') && !agreement.events.findReferrers(t, 'exception').exists(lf, lf.emitterRole == 'pledger')) || (event.emitterRole == 'receiver' && agreement.events.findReferrers(t, 'exception').exists(lf, lf.emitterRole == 'pledger'))))"
     },
     {
       "type": "trade-blocked",
       "description": "A participant records that its router could not take a step on a trade, and why, for the audit trail: while the trade runs, or while it winds down after it ended (its basket token redeemed, its bonds returned, its baskets closed).",
       "schema": {
         "name": "note",
+        "version": "1",
+        "documentReference": {
+          "key": "repo-terms/v2",
+          "format": "json-schema"
+        }
+      },
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver', 'venue', 'agent'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(t, agreement.events.allExistByIdAndType(t, ['trade-booked', 'trade-proposed']))"
+    },
+    {
+      "type": "trade-resumed",
+      "description": "A party resumes a trade once a person fixed what stopped its operations: every router gives each operation of the trade it stopped one more attempt. A stop a trade-blocked note reports is open until the trade's next trade-resumed.",
+      "schema": {
+        "name": "trade-resumption",
         "version": "1",
         "documentReference": {
           "key": "repo-terms/v2",
@@ -485,7 +524,7 @@
           "format": "json-schema"
         }
       },
-      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['receiver', 'agent', 'pledger', 'calculation-agent'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(b, agreement.events.allExistByIdAndType(b, ['basket-registered', 'container-declared']) && (event.emitterRole != 'pledger' || agreement.events.findByType('basket-registered').exists(x, x.id == b && x.emitterRole == 'pledger')) && !agreement.events.isReferencedBy(b, 'basket-closed') && agreement.events.findByType(['basket-registered', 'container-declared']).exists(x, x.id == b && has(x.reference) && ((has(x.reference.event) && has(x.reference.event.eventId) && agreement.events.isReferencedBy(x.reference.event.eventId, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted'])) || (has(x.reference.events) && has(x.reference.events.event) && x.reference.events.event.exists(r, has(r.eventId) && agreement.events.isReferencedBy(r.eventId, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']))))))"
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['receiver', 'agent', 'pledger', 'calculation-agent'] && event.referencedEventIds.size() == 1 && event.referencedEventIds.all(b, agreement.events.allExistByIdAndType(b, ['basket-registered', 'container-declared', 'basket-requested']) && (event.emitterRole != 'pledger' || agreement.events.findByType(['basket-registered', 'basket-requested']).exists(x, x.id == b && x.emitterRole == 'pledger')) && !agreement.events.isReferencedBy(b, 'basket-closed') && agreement.events.findByType(['basket-registered', 'container-declared', 'basket-requested']).exists(x, x.id == b && has(x.reference) && ((has(x.reference.event) && has(x.reference.event.eventId) && agreement.events.isReferencedBy(x.reference.event.eventId, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted'])) || (has(x.reference.events) && has(x.reference.events.event) && x.reference.events.event.exists(r, has(r.eventId) && agreement.events.isReferencedBy(r.eventId, ['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']))))))"
     },
     {
       "type": "default-notice",
@@ -537,7 +576,7 @@
           "format": "json-schema"
         }
       },
-      "guard": "(agreement.businessState == 'closingOut' || (agreement.businessState == 'active' && !(agreement.events.lastByType(['default-notice', 'default-revocation']).exists(n, n.eventType == 'default-notice')))) && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.size() == 0 && agreement.events.findByType(['trade-booked', 'trade-proposed']).allReferencedByOrAbsent(['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.findByType(['basket-registered', 'container-declared']).allReferencedByOrAbsent('basket-closed')"
+      "guard": "(agreement.businessState == 'closingOut' || (agreement.businessState == 'active' && !(agreement.events.lastByType(['default-notice', 'default-revocation']).exists(n, n.eventType == 'default-notice')))) && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.size() == 0 && agreement.events.findByType(['trade-booked', 'trade-proposed']).allReferencedByOrAbsent(['trade-rejected', 'trade-cancelled', 'trade-settled', 'trade-defaulted']) && agreement.events.findByType(['basket-registered', 'container-declared']).allReferencedByOrAbsent('basket-closed') && agreement.events.findByType('basket-requested').all(r, agreement.events.isReferencedBy(r.id, 'basket-closed') || (has(r.reference) && has(r.reference.event) && has(r.reference.event.eventId) && agreement.events.isReferencedBy(r.reference.event.eventId, 'basket-registered')))"
     }
   ],
   "transitions": [
