@@ -303,7 +303,7 @@
           "format": "json-schema"
         }
       },
-      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.size() > 0 && event.referencedEventIds.all(x, agreement.events.existsByIdAndType(x, 'exception') && !agreement.events.isReferencedBy(x, ['manual-resolve-accepted', 'collateral-accepted', 'execution-updated', 'posting-retry']) && !agreement.events.findByType(['trade-booked', 'trade-proposed']).exists(lt, agreement.events.findReferrers(lt.id, 'exception').exists(lf, lf.id == x && lf.emitterRole == 'pledger')))"
+      "guard": "agreement.businessState in ['active', 'closingOut'] && event.emitterRole in ['pledger', 'receiver'] && event.referencedEventIds.size() > 0 && event.referencedEventIds.all(x, agreement.events.existsByIdAndType(x, 'exception') && !agreement.events.isReferencedBy(x, ['manual-resolve-accepted', 'collateral-accepted', 'execution-updated', 'posting-retry']) && !agreement.events.findByType('exception').exists(lf, lf.id == x && lf.emitterRole == 'pledger' && has(lf.reference) && has(lf.reference.event) && has(lf.reference.event.eventId) && agreement.events.allExistByIdAndType(lf.reference.event.eventId, ['trade-booked', 'trade-proposed'])))"
     },
     {
       "type": "manual-resolve-accepted",
