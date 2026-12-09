@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/collateral-update.schema.json",
   "title": "Collateral Update",
-  "description": "collateral-update/v2: the document a collateral-needs-update event carries. The valuation engine reports that one asset of a trade's basket changed price since the collateral was accepted. The event cites the trade. The pledger answers with a top-up or a release request on the same asset, and the receiver approves it. The guards decide when an update is admitted; the prices are for the parties.",
+  "description": "collateral-update/v2: the document a collateral-needs-update event carries. Once the receiver accepted a trade's collateral, the valuation engine asks for the basket to change: the lines to add and the lines to take out. A substitution takes one asset out to nothing and adds one the basket did not hold. The event cites the trade, and may cite the receiver's open exception on an earlier update of the trade, which it answers. The pledger approves or rejects the update; once it approved, the pledger posts the additions, the role that holds the basket's account releases the removals, and the pledger declares the collateral again for the receiver to accept. Every asset added is one of the pair's eligible assets; an asset taken out need not be, since one that stopped being eligible still has to come out. The guards decide when an update is admitted; the lists are for the parties.",
   "type": "object",
   "properties": {
     "updateId": {
@@ -10,25 +10,24 @@
       "minLength": 1,
       "description": "The valuation engine's own id for the update."
     },
-    "assetId": {
-      "type": "string",
-      "minLength": 1,
-      "description": "The asset of the basket whose price changed."
+    "add": {
+      "type": "array",
+      "description": "The lines to add to the basket, each asset once.",
+      "items": {
+        "$ref": "#/$defs/line"
+      }
     },
-    "previousPrice": {
-      "type": "string",
-      "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
-      "description": "The asset's price the basket was last valued at, as a decimal string."
-    },
-    "price": {
-      "type": "string",
-      "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
-      "description": "The asset's new price, as a decimal string."
+    "remove": {
+      "type": "array",
+      "description": "The lines to take out of the basket, each asset once. Taking out everything the basket holds of an asset removes it.",
+      "items": {
+        "$ref": "#/$defs/line"
+      }
     },
     "currency": {
       "type": "string",
       "minLength": 1,
-      "description": "The currency both prices are in."
+      "description": "The currency the lines' prices are in, when they carry one."
     },
     "asOf": {
       "type": "integer",
@@ -41,11 +40,56 @@
   },
   "required": [
     "updateId",
-    "assetId",
-    "previousPrice",
-    "price",
-    "currency",
     "asOf"
   ],
-  "additionalProperties": false
+  "anyOf": [
+    {
+      "required": [
+        "add"
+      ],
+      "properties": {
+        "add": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "remove"
+      ],
+      "properties": {
+        "remove": {
+          "minItems": 1
+        }
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "line": {
+      "type": "object",
+      "properties": {
+        "assetId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The asset to add or to take out."
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$",
+          "description": "The quantity to add or to take out, as a positive decimal string."
+        },
+        "price": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+          "description": "The asset's price the update was valued at, as a decimal string, for the audit trail."
+        }
+      },
+      "required": [
+        "assetId",
+        "quantity"
+      ],
+      "additionalProperties": false
+    }
+  }
 }
