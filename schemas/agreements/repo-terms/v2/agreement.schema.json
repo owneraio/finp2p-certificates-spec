@@ -242,10 +242,10 @@
         }
       }
     },
-    "venueAsObserver": {
+    "disableVenueAsObserver": {
       "type": "boolean",
       "default": false,
-      "description": "When true, the venue's organization is named as an observer on each trade's settlement plans, the loan's today and both DvPs' later, and gets them on its router. It observes no other plan. A pair with no venue bound is refused if it sets this. Signed with the rest of the terms and fixed for the pair's life. False when absent."
+      "description": "The venue's organization observes every plan of the pair's trades by default: the loan, the basket token's issue and redemption, and every line moved into or out of the basket, and the trades' assets are shared with it so it can read their receipts. True switches it off on all of them. A venue that is also the pledger or the receiver keeps that party's role in the plans. Signed with the rest of the terms and fixed for the pair's life. False when absent."
     }
   },
   "required": [
