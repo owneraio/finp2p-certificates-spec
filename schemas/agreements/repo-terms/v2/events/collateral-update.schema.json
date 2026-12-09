@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/collateral-update.schema.json",
+  "title": "Collateral Update",
+  "description": "collateral-update/v2: the document a collateral-needs-update event carries. The valuation engine reports that one asset of a trade's basket changed price since the collateral was accepted. The event cites the trade. The pledger answers with a top-up or a release request on the same asset, and the receiver approves it. The guards decide when an update is admitted; the prices are for the parties.",
+  "type": "object",
+  "properties": {
+    "updateId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The valuation engine's own id for the update."
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The asset of the basket whose price changed."
+    },
+    "previousPrice": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+      "description": "The asset's price the basket was last valued at, as a decimal string."
+    },
+    "price": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+      "description": "The asset's new price, as a decimal string."
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The currency both prices are in."
+    },
+    "asOf": {
+      "type": "integer",
+      "description": "When the valuation was taken, in milliseconds since the epoch."
+    },
+    "reason": {
+      "type": "string",
+      "description": "Why the update was raised, for the audit trail."
+    }
+  },
+  "required": [
+    "updateId",
+    "assetId",
+    "previousPrice",
+    "price",
+    "currency",
+    "asOf"
+  ],
+  "additionalProperties": false
+}

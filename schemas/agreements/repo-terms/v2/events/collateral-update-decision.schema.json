@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/collateral-update-decision.schema.json",
+  "title": "Collateral Update Decision",
+  "description": "collateral-update-decision/v2: the document collateral-update-approved and collateral-update-rejected events carry. The receiver answers the pledger's top-up or release request, citing it. A rejection leaves the update open for another request.",
+  "type": "object",
+  "properties": {
+    "reason": {
+      "type": "string",
+      "description": "Why the request was rejected, or a note on the approval."
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}
