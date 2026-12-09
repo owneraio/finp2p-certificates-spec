@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/collateral-update-request.schema.json",
+  "title": "Collateral Update Request",
+  "description": "collateral-update-request/v2: the document collateral-top-up-requested and collateral-release-requested events carry. The pledger answers an open margin update with the quantity of the update's asset to add to the basket (a top-up) or to take out of it (a release). The event cites the trade and the update. The event type, not the document, says which way the quantity moves.",
+  "type": "object",
+  "properties": {
+    "updateId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The update answered, its updateId."
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The asset to add or take out: the update's asset."
+    },
+    "quantity": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$",
+      "description": "The quantity to add or take out, as a positive decimal string."
+    },
+    "note": {
+      "type": "string",
+      "description": "The pledger's note for the receiver."
+    }
+  },
+  "required": [
+    "updateId",
+    "assetId",
+    "quantity"
+  ],
+  "additionalProperties": false
+}
