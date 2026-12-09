@@ -22,19 +22,28 @@ So editing a published document in place does not "update" the agreements that
 already exist — it breaks them, permanently and one event type at a time, with
 no re-pin API. Add a new version directory instead.
 
-## The one exception taken so far
+## Why a new directory, and not an edit
 
-`collateral-terms` v2, v3 and v4 were edited in place in December 2026, when the
-manual-resolve documents were split per outcome and the request's duplicated
-`reportId` and `exceptionIds` were removed. That was safe only because no
-collateral agreement existed anywhere at the time, on any bundle, so there was
-nothing signed to break. Do not read it as precedent: once a family has live
-agreements, the rule above is the only one.
+`collateral-terms/v5` exists because the manual-resolve documents had to change:
+the answer split per outcome, and the request's duplicated `reportId` and
+`exceptionIds` went away.
 
-Two things an in-place edit needs even then, and both were needed here:
+Editing v2, v3 and v4 in place was considered and dropped. No collateral
+agreement existed anywhere at the time, so nothing signed would have broken, but
+it would have left the published history dishonest: a reader fetching
+`collateral-terms/v4` would get a document v4's agreements were never signed
+against. A version is a claim about what was published under that name, and the
+claim has to keep holding.
 
-- the routers' cached bodies must be evicted (`agreement_schema_cache_ttl`
-  defaults to 24h and the cache is Redis-backed, so a restart does nothing);
-  the keys are `<prefix>:agreementSchema:<url>`, one per edited document;
-- it must land before the code that depends on it, because an agreement proposed
-  against the old body pins the old digest for good.
+What a new version costs, and what it does not:
+
+- the facade writes the shape the agreement's OWN bundle declares, so earlier
+  bundles keep their body copies and v5 drops them;
+- existing agreements keep their machine for life, so a defect closed in v5
+  stays open on v2, v3 and v4 until an agreement is re-proposed;
+- nothing needs evicting and nothing needs sequencing, because no published
+  document changed.
+
+The cache note still matters for any edit that IS taken in place: bodies are
+cached for `agreement_schema_cache_ttl` (24h by default) in Redis, so a restart
+does nothing, and the keys are `<prefix>:agreementSchema:<url>`.
