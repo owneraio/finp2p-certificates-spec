@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/collateral-acceptance.schema.json",
   "title": "Collateral Acceptance",
-  "description": "collateral-acceptance/v2: the receiver accepting the pledger's declaration that a trade's collateral is assembled. The event cites the trade-collateralised it accepts, and the open exceptions on the trade's earlier declarations it answers, which resolves them. The holdings and the coverage ratio are the receiver's own reading of what arrived, not the pledger's.",
+  "description": "collateral-acceptance/v2: the receiver accepting a declaration of a trade's collateral: the pledger's collateral-transferred, or a calculation agent's or a margin update's trade-collateralised. The event cites the declaration it accepts, and the open exceptions on the trade's earlier declarations it answers, which resolves them. The holdings and the coverage ratio are the receiver's own reading of what arrived, not the pledger's.",
   "type": "object",
   "properties": {
     "holdings": {

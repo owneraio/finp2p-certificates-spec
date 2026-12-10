@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/basket-issue-acceptance.schema.json",
+  "title": "Basket Issue Acceptance",
+  "description": "basket-issue-acceptance/v2: the document a basket-issue-accepted event carries, the receiver's verdict that the basket token's issue the pledger reported is right. The event cites the trade and the trade-collateralised it accepts. What it checked is what its own node read.",
+  "type": "object",
+  "properties": {
+    "executionPlanId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The issue plan the receiver read."
+    },
+    "planStatus": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The issue plan's status as the receiver's node read it."
+    },
+    "holdings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        },
+        "required": [
+          "assetId",
+          "quantity"
+        ],
+        "additionalProperties": false
+      },
+      "description": "On a platform account: the platform's count of the lines the receiver read, per asset."
+    },
+    "wallet": {
+      "type": "object",
+      "properties": {
+        "network": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "network",
+        "address"
+      ],
+      "additionalProperties": false,
+      "description": "On a platform account: the receiver's wallet it bound to the basket asset, as CAIP-10 parts."
+    },
+    "note": {
+      "type": "string",
+      "description": "Free-text remark, such as the automatic check's own note."
+    }
+  },
+  "required": [
+    "executionPlanId"
+  ],
+  "additionalProperties": false
+}
