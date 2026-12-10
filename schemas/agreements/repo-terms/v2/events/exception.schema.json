@@ -26,8 +26,8 @@
     },
     "code": {
       "type": "string",
-      "enum": ["collateral-incomplete", "collateral-incorrect", "posting-failed", "execution-failed", "loan-failed"],
-      "description": "What kind of finding this is. collateral-incomplete: booked lines are short, posting the rest fixes it. collateral-incorrect: a line arrived that was not booked, a movement went elsewhere or did not complete. posting-failed: the movements of a line into the container kept failing, and the pledger moves it again only once it retries. execution-failed: a leg of the execution failed. loan-failed: the pledger could not create or start the trade's loan, its times having passed or the node having refused it, and nothing ran; only the pledger raises it, on the trade."
+      "enum": ["collateral-incomplete", "collateral-incorrect", "posting-failed", "execution-failed", "loan-failed", "update-unmet", "release-incomplete", "release-failed"],
+      "description": "What kind of finding this is. collateral-incomplete: booked lines are short, posting the rest fixes it. collateral-incorrect: a line arrived that was not booked, a movement went elsewhere or did not complete. posting-failed: the movements of a line into the container kept failing, and the pledger moves it again only once it retries. execution-failed: a leg of the execution failed. loan-failed: the pledger could not create or start the trade's loan, its times having passed or the node having refused it, and nothing ran; only the pledger raises it, on the trade. update-unmet: the receiver finds a margin update was not met, the pledger having rejected it, left it unanswered or not carried it out; it cites the update. release-incomplete: the pledger finds a release of a margin update it approved fell short or never came; it cites the update. release-failed: a release's movement failed, raised by the role that released it; it cites the release."
     },
     "blame": {
       "type": "string",
