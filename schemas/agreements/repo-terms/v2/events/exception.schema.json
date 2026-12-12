@@ -72,6 +72,16 @@
           "message": {
             "type": "string",
             "minLength": 1
+          },
+          "startedAt": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "When the plan executionPlanId names was created on the router that ran it, in epoch milliseconds. Absent when the raiser could not read the plan."
+          },
+          "endedAt": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "When the plan executionPlanId names ended, in epoch milliseconds: the ledger's time on its last receipt. Set only on a plan that completed."
           }
         },
         "required": ["message"],

@@ -21,6 +21,16 @@
     "reason": {
       "type": "string",
       "description": "On a hand record: what the person did, for the audit trail."
+    },
+    "startedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "When the plan was created on the router that ran it, in epoch milliseconds, as that router's node records it. Absent when the reporter could not read the plan."
+    },
+    "endedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "When the plan ended, in epoch milliseconds: the ledger's time on the last receipt the plan produced. Set only on a plan that completed. A failed plan carries no ledger time; the event's own time is when its failure was reported."
     }
   },
   "required": [
