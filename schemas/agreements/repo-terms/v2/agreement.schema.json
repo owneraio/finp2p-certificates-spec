@@ -89,6 +89,21 @@
       "minimum": 0,
       "description": "Minutes before leg 1 after which a trade may no longer be cancelled in the apps; the guard's own cut-off is the receiver's approval of an execution proposal."
     },
+    "collateralStartMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Default for a trade's startCollateralAfter: this many minutes before its settlementTime. A booking's own startCollateralAfter overrides it. Greater than collateralDeadlineMinutes when both are set. Absent: a trade without its own start assembles its collateral once affirmed."
+    },
+    "collateralDeadlineMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Default for a trade's collateralDeadline: this many minutes before its settlementTime. A booking's own collateralDeadline overrides it. Absent: a trade without its own deadline has none for its collateral steps."
+    },
+    "collateralHoldMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How many minutes a trade cancelled with keepCollateral keeps its collateral in place for a replacement, counted from its trade-cancelled. Set on the pair so every router waits the same time. Absent: each router waits by its own setting, 10 minutes by default."
+    },
     "collateralMode": {
       "type": "string",
       "enum": [

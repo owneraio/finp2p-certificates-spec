@@ -13,7 +13,11 @@
     "replacesTradeId": {
       "type": "string",
       "minLength": 1,
-      "description": "The trade this one is booked in place of: a trade of the same pair that the receiver cancelled after the pledger's loan failure (an exception with code loan-failed), usually with new dates. Only the receiver books a replacement, and a trade is replaced once; the facade checks both."
+      "description": "The trade this one is booked in place of: a trade of the same pair that the receiver cancelled after the pledger's loan failure (an exception with code loan-failed) or its own finding that the loan never started (loan-not-started), usually with new dates. Only the receiver books a replacement, and a trade is replaced once; the facade checks both."
+    },
+    "reuseCollateral": {
+      "type": "boolean",
+      "description": "Only with replacesTradeId. true: the trade runs on the collateral of the trade it replaces, which was cancelled with keepCollateral and has not begun to unwind. It gets no container, basket, posting or issue of its own: its loan pledges the replaced trade's basket token, and that trade unwinds once this one settles or is cancelled before its loan started. The facade admits it only while the hold lasts, with settlementTime in the future and at most the pair's collateralDeadlineMinutes ahead (10 minutes when the pair sets none), and with every collateral parameter equal to the replaced trade's: the lines with their assets, quantities, haircuts and prices, and the collateral mode. It carries no startCollateralAfter and no collateralDeadline. Each party's router affirms it on its own when those checks hold. A replaced trade's collateral is reused once."
     },
     "agreementVersion": {
       "type": "integer",
@@ -221,6 +225,16 @@
       "type": "integer",
       "minimum": 0,
       "description": "Epoch milliseconds the close leg runs at; closeDate is the calendar day for the record."
+    },
+    "startCollateralAfter": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Epoch milliseconds before which no collateral action is taken for the trade: no container, basket or account, no posting, no transfer declaration, no basket token issue, and in direct mode no execution proposal. It overrides the pair's collateralStartMinutes. Before settlementTime, and before collateralDeadline when both apply. Absent, with no pair default: the collateral starts once the trade is affirmed."
+    },
+    "collateralDeadline": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Epoch milliseconds by which the trade's collateral steps should be done. Past it, a party still owed a collateral step may record it with event-overdue. It overrides the pair's collateralDeadlineMinutes. Before settlementTime, after startCollateralAfter when both apply, and not already past when the trade is booked. Absent, with no pair default: the collateral steps have no deadline of their own."
     }
   },
   "required": [
