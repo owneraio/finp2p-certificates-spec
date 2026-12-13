@@ -40,6 +40,16 @@
       "type": "string",
       "minLength": 1,
       "description": "On a basket token's issue: the issue plan the pledger executed."
+    },
+    "startedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "On a basket token's issue: when the issue plan was created on the router that ran it, in epoch milliseconds, as that router's node records it. Absent when the pledger could not read the plan."
+    },
+    "endedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "On a basket token's issue: when the issue plan ended, in epoch milliseconds: the ledger's time on the last receipt the plan produced."
     }
   },
   "required": [

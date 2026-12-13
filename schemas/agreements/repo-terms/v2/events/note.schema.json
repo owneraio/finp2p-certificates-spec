@@ -69,6 +69,16 @@
       "type": "string",
       "minLength": 1,
       "description": "On trade-blocked: the ledger adapter's or the router's own error message, as it answered it."
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "On trade-blocked: which attempt of the stopped operation this note reports, counted over the trade's life with resumes included. A resumed operation that fails again carries the next number, so every failed attempt leaves a note of its own."
+    },
+    "failedAt": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "On trade-blocked: when the router saw the attempt fail, in epoch milliseconds, by its own clock. Absent on a note written for an operation already stopped."
     }
   },
   "required": [],
