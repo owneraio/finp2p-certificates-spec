@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/trade-coverage.schema.json",
   "title": "Trade Coverage",
-  "description": "trade-coverage/v2: the document a trade-collateralised event carries, the pledger's declaration that the trade's collateral is assembled: the lines it posted and, for a platform account, what the platform reported when it counted them. A calculation agent declares it for an external basket. The receiver checks the declaration against what arrived and answers with collateral-accepted or an exception on it.",
+  "description": "trade-coverage/v2: the document a trade-collateralised event carries. On a basket token, the pledger's report of the token's issue, citing the trade and the issue offer it executed: the issue plan and, for a platform account, what the platform reported when it counted the lines. The receiver checks it and answers with basket-issue-accepted or an exception. A calculation agent declares an external basket with it, and the pledger declares the collateral again under a margin update; the receiver answers those with collateral-accepted or an exception.",
   "type": "object",
   "properties": {
     "accountStatus": {
@@ -35,6 +35,11 @@
       "type": "string",
       "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
       "description": "Collateral value over liability, after haircuts, as a decimal string."
+    },
+    "executionPlanId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "On a basket token's issue: the issue plan the pledger executed."
     }
   },
   "required": [

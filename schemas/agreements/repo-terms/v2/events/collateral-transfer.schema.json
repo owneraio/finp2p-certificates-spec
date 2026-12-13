@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/collateral-transfer.schema.json",
+  "title": "Collateral Transfer",
+  "description": "collateral-transfer/v2: the document a collateral-transferred event carries, the pledger's declaration that every line of the trade's opening collateral was transferred into its basket. The event cites the trade. The receiver checks what arrived against the plans its own node holds and answers with collateral-accepted or an exception citing the event.",
+  "type": "object",
+  "properties": {
+    "postings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The posting-attribution events the declaration covers, every one ended."
+    },
+    "holdings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        },
+        "required": [
+          "assetId",
+          "quantity"
+        ],
+        "additionalProperties": false
+      },
+      "description": "What the basket holds per asset as the pledger's log reads it."
+    },
+    "note": {
+      "type": "string",
+      "description": "Free-text remark."
+    }
+  },
+  "required": [
+    "postings",
+    "holdings"
+  ],
+  "additionalProperties": false
+}

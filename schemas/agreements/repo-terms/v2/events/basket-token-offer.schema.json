@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/basket-token-offer.schema.json",
+  "title": "Basket Token Offer",
+  "description": "basket-token-offer/v2: the document a basket-issue-offered or basket-redemption-offered event carries. The role that controls the trade's basket token offers its issue to the pledger, or at the close its redemption to the token's holder, and names the intent it creates under that id. The attempt counts the offers of the same kind on the trade, from 0.",
+  "type": "object",
+  "properties": {
+    "intentId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The issue or redemption intent the controller creates on the basket token, under this id."
+    },
+    "basketAssetId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The trade's basket token asset."
+    },
+    "amount": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "holder": {
+      "type": "string",
+      "enum": [
+        "pledger",
+        "receiver"
+      ],
+      "description": "On a redemption: the role expected to hold the token and execute the redemption, the receiver after a failed leg or a default."
+    },
+    "returns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "On a redemption: the recovery-attribution events the offer relies on, every line back."
+    }
+  },
+  "required": [
+    "intentId",
+    "basketAssetId",
+    "amount",
+    "attempt"
+  ],
+  "additionalProperties": false
+}

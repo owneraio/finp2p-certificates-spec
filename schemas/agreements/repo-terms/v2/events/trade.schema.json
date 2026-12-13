@@ -115,11 +115,11 @@
     "collateralMode": {
       "type": "string",
       "enum": [
-        "lender-account",
+        "direct",
         "controlled",
         "external"
       ],
-      "description": "Where the collateral sits for the term: delivered into the receiver's account by the loan plan (lender-account), or moved into the trade's provisioned container (controlled, the basket shape). An external pair (external) holds the collateral on the calculation agent's own platform: FinP2P sees only the basket token it registers and the cash."
+      "description": "Where the collateral sits for the term: delivered into the receiver's account by the loan plan (direct), or moved into the trade's provisioned container (controlled, the basket shape). An external pair (external) holds the collateral on the calculation agent's own platform: FinP2P sees only the basket token it registers and the cash."
     },
     "settlement": {
       "type": "object",

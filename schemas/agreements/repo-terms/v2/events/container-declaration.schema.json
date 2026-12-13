@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/container-declaration.schema.json",
   "title": "container-declaration/v2",
-  "description": "The document a container-declared event carries: the authored ContainerSpec (protojson) that adds the trade's container to the agreement's whitelist, and where it sits. The agreement owner validates the spec itself; this schema only pins the envelope. The router of the spec's provisionerRole builds the container and answers with container-provisioned: the declaring role when networkAccount names an existing account, else a bound agent, else the receiver.",
+  "description": "The document a container-declared event carries: the authored ContainerSpec (protojson) that adds the trade's container to the agreement's whitelist, and where it sits. The agreement owner validates the spec itself; this schema only pins the envelope. The router of the spec's provisionerRole builds the container and answers with container-provisioned: the declaring role when networkAccount names an existing account, else a bound provisioner, else the receiver.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -48,10 +48,10 @@
     "collateralMode": {
       "type": "string",
       "enum": [
-        "lender-account",
+        "direct",
         "controlled"
       ],
-      "description": "Where the collateral sits for the term: delivered into the receiver's account by the loan plan (lender-account), or moved into the trade's provisioned container (controlled, the basket shape)."
+      "description": "Where the collateral sits for the term: delivered into the receiver's account by the loan plan (direct), or moved into the trade's provisioned container (controlled, the basket shape)."
     },
     "collateralPlatform": {
       "type": "object",
@@ -68,7 +68,7 @@
           "enum": [
             "account"
           ],
-          "description": "account: for each trade the bound agent's router (else the pledger's) opens a collateral account on the platform by creating the trade's basket token under the platform's ledger standard; the pledger moves the lines into that account, and the token's issue to the pledger has the platform count them."
+          "description": "account: for each trade the bound provisioner's router (else the pledger's) opens a collateral account on the platform by creating the trade's basket token under the platform's ledger standard; the pledger moves the lines into that account, and the token's issue to the pledger has the platform count them."
         },
         "network": {
           "type": "string",

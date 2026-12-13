@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/basket-redemption.schema.json",
+  "title": "Basket Redemption",
+  "description": "basket-redemption/v2: the document a basket-redeemed event carries. The basket token's holder reports the redemption it was offered once its plan completed, or a person records a redemption done outside the router. The event cites the offer, and may cite the open exception on it, which it resolves.",
+  "type": "object",
+  "properties": {
+    "executionPlanId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The redemption plan; absent on a redemption recorded by hand that ran outside a plan."
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "router",
+        "manual"
+      ],
+      "description": "router when the holder's router executed the offer; manual when a person records a redemption done outside it."
+    },
+    "reason": {
+      "type": "string",
+      "description": "On a hand record: what the person did, for the audit trail."
+    }
+  },
+  "required": [
+    "origin"
+  ],
+  "additionalProperties": false
+}
