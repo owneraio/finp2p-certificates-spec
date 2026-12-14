@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/compensation-request.schema.json",
+  "title": "Compensation Request",
+  "description": "compensation-request/v2: the document a compensation-requested event carries. A party asks the other to pay it cash for how the loan ran against the booking: the pledger when it had the loaned cash for less time than booked, the receiver when the cash came back late. The requester is the payee and the other party pays. Always written by a person; the parties agree the amount off the log first. The event cites the trade, once per trade: the pledger once the trade's execution started and before it settled, the receiver from the same point until the trade's collateral starts to unwind. Once a settled trade has a request, its collateral unwinds only after the request ended: the payee confirmed the payment, or the parties resolved its exception by hand.",
+  "type": "object",
+  "properties": {
+    "amount": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$",
+      "description": "The cash the requester asks for, as a decimal string, never a float."
+    },
+    "assetId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "FinP2P asset id of the cash: the trade's cash asset."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Why the requester asks for it, in its own words: for the other party and the audit trail."
+    }
+  },
+  "required": [
+    "amount",
+    "assetId",
+    "reason"
+  ],
+  "additionalProperties": false
+}
