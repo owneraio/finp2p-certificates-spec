@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/overdue.schema.json",
+  "title": "Overdue",
+  "description": "overdue/v2: the document an event-overdue event carries. A party records that a step another role owes it before the loan starts has not come by its deadline, and that nothing on the log explains why: no open block or exception on the trade. The event cites the trade, and the step's subject when the awaited step answers one: the pledger cites the trade alone for the receiver's affirmation. The subject's type and the emitter say which step is awaited; the document only says when it was due. The event holds nothing and is never cleared by an event of its own: the awaited step resolves it, and so does a block or an exception raised on the trade afterwards. It names what is missing, not who is to blame.",
+  "type": "object",
+  "properties": {
+    "deadline": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Epoch milliseconds the step was due by: the trade's collateralDeadline for a collateral step, else its settlementTime."
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the emitter's operator, or its router, says about the wait."
+    }
+  },
+  "required": [
+    "deadline"
+  ],
+  "additionalProperties": false
+}
