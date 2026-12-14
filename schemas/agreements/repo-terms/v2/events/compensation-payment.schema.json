@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/compensation-payment.schema.json",
+  "title": "Compensation Payment",
+  "description": "compensation-payment/v2: the document a compensation-paid event carries. The payer reports the transfer of the approved amount to the payee, citing its approval, once the transfer completed, or a person records a payment made outside the router. The payee then confirms it (compensation-received) or raises its exception on it (compensation-incorrect).",
+  "type": "object",
+  "properties": {
+    "executionPlanId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The transfer's plan; absent on a payment recorded by hand that ran outside a plan."
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "router",
+        "manual"
+      ],
+      "description": "router when the payer's router made the transfer; manual when a person records a payment made outside it."
+    },
+    "reason": {
+      "type": "string",
+      "description": "On a hand record: what the person did, for the audit trail."
+    }
+  },
+  "required": [
+    "origin"
+  ],
+  "additionalProperties": false
+}

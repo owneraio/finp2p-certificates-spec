@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/compensation-decision.schema.json",
+  "title": "Compensation Decision",
+  "description": "compensation-decision/v2: the document compensation-approved and compensation-received carry. compensation-approved: the payer agrees to a compensation request, citing it, and then pays it. compensation-received: the payee confirms the payment arrived as approved, citing the payment, which ends the request. Disagreeing with either is an exception on what the event would have cited, resolved only by hand. The reason is for the audit trail.",
+  "type": "object",
+  "properties": {
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}
