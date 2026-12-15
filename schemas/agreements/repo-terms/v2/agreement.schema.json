@@ -99,6 +99,12 @@
       "minimum": 0,
       "description": "Default for a trade's collateralDeadline: this many minutes before its settlementTime. A booking's own collateralDeadline overrides it. Absent: a trade without its own deadline has none for its collateral steps."
     },
+    "loanStartCutoffPercent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 100,
+      "description": "Default for a trade's loanStartCutoff: this percentage of the trade's term (maturityTime less settlementTime) before its maturityTime. A trade whose loan has not started by then can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. A booking's own loanStartCutoff overrides it. Absent: 10, a tenth of the term."
+    },
     "collateralMode": {
       "type": "string",
       "enum": [
