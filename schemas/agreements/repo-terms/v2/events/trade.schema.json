@@ -217,17 +217,17 @@
       "minimum": 0,
       "description": "Epoch milliseconds the close leg runs at; closeDate is the calendar day for the record."
     },
-    "startCollateralAfter": {
+    "collateralStartAt": {
       "type": "integer",
       "minimum": 0,
-      "description": "Epoch milliseconds before which no collateral action is taken for the trade: no container, basket or account, no posting, no transfer declaration, no basket token issue, and in direct mode no execution proposal. It overrides the pair's collateralStartMinutes. Before settlementTime, and before collateralDeadline when both apply. Absent, with no pair default: the collateral starts once the trade is affirmed."
+      "description": "Epoch milliseconds before which no collateral action is taken for the trade: no container, basket or account, no posting, no transfer declaration, no basket token issue, and in direct mode no execution proposal. It overrides the pair's collateralStartBeforeSettlement. Before settlementTime, and before collateralReadinessDeadlineAt when both apply. Absent, with no pair default: the collateral starts once the trade is affirmed."
     },
-    "collateralDeadline": {
+    "collateralReadinessDeadlineAt": {
       "type": "integer",
       "minimum": 0,
-      "description": "Epoch milliseconds by which the trade's collateral steps should be done. Past it, a party still owed a collateral step may record it with event-overdue. It overrides the pair's collateralDeadlineMinutes. Before settlementTime, after startCollateralAfter when both apply, and not already past when the trade is booked. Absent, with no pair default: the collateral steps have no deadline of their own."
+      "description": "Epoch milliseconds by which the trade's collateral steps should be done. Past it, a party still owed a collateral step may record it with event-overdue. It overrides the pair's collateralReadinessDeadlineBeforeSettlement. Before settlementTime, after collateralStartAt when both apply, and not already past when the trade is booked. Absent, with no pair default: the collateral steps have no deadline of their own."
     },
-    "loanStartCutoff": {
+    "loanStartCutoffAt": {
       "type": "integer",
       "minimum": 0,
       "description": "Epoch milliseconds by which the trade's loan must have started. Past it, the trade can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. It overrides the pair's loanStartCutoffPercent. After settlementTime and before maturityTime; needs both. Absent, with no pair default: a tenth of the term before maturityTime."

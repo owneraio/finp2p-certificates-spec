@@ -8,7 +8,7 @@
     "deadline": {
       "type": "integer",
       "minimum": 0,
-      "description": "Epoch milliseconds the step was due by: the trade's collateralDeadline for a collateral step, else its settlementTime."
+      "description": "Epoch milliseconds the step was due by: the trade's collateralReadinessDeadlineAt for a collateral step, else its settlementTime."
     },
     "message": {
       "type": "string",

@@ -84,26 +84,26 @@
       "additionalProperties": false,
       "description": "Operational limits. There is no basket limit: each trade has its own basket."
     },
-    "cutOffMinutes": {
+    "cancelDeadlineBeforeSettlement": {
       "type": "integer",
       "minimum": 0,
-      "description": "Minutes before leg 1 after which a trade may no longer be cancelled in the apps; the guard's own cut-off is the receiver's approval of an execution proposal."
+      "description": "Minutes before a trade's settlementTime after which a trade going as booked takes no cancel request: its collateral not started yet, or assembled with nothing wrong, and a party still wants out. Once the trade has an exception (a loan failure included), a trade-blocked or an event-overdue, even one since resolved, it is not held to it. The guards' own cut-off is the start of the execution. Absent: no deadline of its own."
     },
-    "collateralStartMinutes": {
+    "collateralStartBeforeSettlement": {
       "type": "integer",
       "minimum": 1,
-      "description": "Default for a trade's startCollateralAfter: this many minutes before its settlementTime. A booking's own startCollateralAfter overrides it. Greater than collateralDeadlineMinutes when both are set. Absent: a trade without its own start assembles its collateral once affirmed."
+      "description": "Minutes before a trade's settlementTime at which its collateral starts: the default for the trade's collateralStartAt. A booking's own collateralStartAt overrides it. Greater than collateralReadinessDeadlineBeforeSettlement when both are set. Absent: a trade without its own start assembles its collateral once affirmed."
     },
-    "collateralDeadlineMinutes": {
+    "collateralReadinessDeadlineBeforeSettlement": {
       "type": "integer",
       "minimum": 0,
-      "description": "Default for a trade's collateralDeadline: this many minutes before its settlementTime. A booking's own collateralDeadline overrides it. Absent: a trade without its own deadline has none for its collateral steps."
+      "description": "Minutes before a trade's settlementTime by which its collateral should be ready: the default for the trade's collateralReadinessDeadlineAt. A booking's own collateralReadinessDeadlineAt overrides it. Absent: a trade without its own deadline has none for its collateral steps."
     },
     "loanStartCutoffPercent": {
       "type": "number",
       "exclusiveMinimum": 0,
       "exclusiveMaximum": 100,
-      "description": "Default for a trade's loanStartCutoff: this percentage of the trade's term (maturityTime less settlementTime) before its maturityTime. A trade whose loan has not started by then can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. A booking's own loanStartCutoff overrides it. Absent: 10, a tenth of the term."
+      "description": "Default for a trade's loanStartCutoffAt: this percentage of the trade's term (maturityTime less settlementTime) before its maturityTime. A trade whose loan has not started by then can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. A booking's own loanStartCutoffAt overrides it. Absent: 10, a tenth of the term."
     },
     "collateralMode": {
       "type": "string",
