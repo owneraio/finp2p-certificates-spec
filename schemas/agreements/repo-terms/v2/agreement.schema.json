@@ -89,6 +89,11 @@
       "minimum": 0,
       "description": "Minutes before a trade's settlementTime after which a trade going as booked takes no cancel request: its collateral not started yet, or assembled with nothing wrong, and a party still wants out. Once the trade has an exception (a loan failure included), a trade-blocked or an event-overdue, even one since resolved, it is not held to it. The guards' own cut-off is the start of the execution. Absent: no deadline of its own."
     },
+    "compensationWindowAfterReview": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Turns compensation on, and says for how long. Once a trade ended, its collateral unwound and both parties' routers reviewed it, a review that lists issues lets either party ask the other for compensation within this many minutes of the later review. Absent or 0: the pair takes no compensation and the facade refuses a request."
+    },
     "collateralStartBeforeSettlement": {
       "type": "integer",
       "minimum": 1,
