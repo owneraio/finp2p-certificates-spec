@@ -2,18 +2,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/compensation-request.schema.json",
   "title": "Compensation Request",
-  "description": "compensation-request/v2: the document a compensation-requested event carries. A party asks the other to pay it cash for how the loan ran against the booking: the pledger when it had the loaned cash for less time than booked, the receiver when the cash came back late. The requester is the payee and the other party pays. Always written by a person; the parties agree the amount off the log first. The event cites the trade, once per trade: the pledger once the trade's execution started and before it settled, the receiver from the same point until the trade's collateral starts to unwind. Once a settled trade has a request, its collateral unwinds only after the request ended: the payee confirmed the payment, or the parties resolved its exception by hand.",
+  "description": "compensation-request/v2: the document a compensation-requested event carries. A party asks the other to pay it for how the trade ran against the booking: the pledger when it had the loaned cash for less time than booked, the receiver when the cash came back late, either when a delay, a block or an exception cost it. The requester is the payee and the other party pays. Always written by a person; the parties agree the amount off the log first. The event cites the trade, once per trade, only once the trade ended, its collateral unwound and both parties' routers reviewed it, and only when a review lists issues. The facade admits it only on a pair that takes compensation (compensationWindowAfterReview above 0), within that many minutes of the reviews. The pair terminates only once the request ended: the payee confirmed the payment, or the parties resolved its exception by hand.",
   "type": "object",
   "properties": {
     "amount": {
       "type": "string",
       "pattern": "^[0-9]+(\\.[0-9]+)?$",
-      "description": "The cash the requester asks for, as a decimal string, never a float."
+      "description": "The amount the requester asks for, as a decimal string, never a float."
     },
     "assetId": {
       "type": "string",
       "minLength": 1,
-      "description": "FinP2P asset id of the cash: the trade's cash asset."
+      "description": "FinP2P asset id the amount is in: one of the pair's cashAssets or eligibleAssets."
     },
     "reason": {
       "type": "string",

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/final-review.schema.json",
+  "title": "Final Review",
+  "description": "final-review/v2: the document a trade-final-review-no-issues event carries. Once a trade ended (settled, defaulted or cancelled) and its collateral unwound, every basket of it closed, each party's router reviews it once, citing the trade: here the log and the loan's times show nothing to discuss. A trade with no basket is reviewed once it ended. The pair terminates only once every trade that ran has both parties' reviews.",
+  "type": "object",
+  "properties": {
+    "origin": {
+      "type": "string",
+      "enum": [
+        "router"
+      ],
+      "description": "Who wrote the review: the party's router."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ownera.io/certificates/agreements/repo-terms/v2/events/final-review-issues.schema.json",
+  "title": "Final Review With Issues",
+  "description": "final-review-issues/v2: the document a trade-final-review-with-issues event carries. Once a trade ended and its collateral unwound, each party's router reviews it once, citing the trade, and lists what went wrong on it: every exception, every trade-blocked, every event-overdue, and the loan's delays against the booking. On a pair that takes compensation (compensationWindowAfterReview above 0), once both reviews are on the log and one lists issues, either party may ask compensation within that many minutes.",
+  "type": "object",
+  "properties": {
+    "issues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "exception",
+              "block",
+              "overdue",
+              "delay"
+            ],
+            "description": "What kind of problem it is: an exception, a trade-blocked (a block or a note, resumed or not), an event-overdue, or a delay: the loan opened more than 3 minutes after its settlementTime, or its term ran more than 3 minutes longer or shorter than booked."
+          },
+          "eventId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The event on the log that records it: the exception, the trade-blocked, the event-overdue, or for a delay the leg report it was read from."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What happened, for the parties and the audit trail."
+          }
+        },
+        "required": [
+          "kind",
+          "eventId",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "description": "What went wrong on the trade, at least one entry."
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "router"
+      ],
+      "description": "Who wrote the review: the party's router."
+    }
+  },
+  "required": [
+    "issues"
+  ],
+  "additionalProperties": false
+}
