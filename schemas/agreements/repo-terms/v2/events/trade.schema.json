@@ -230,7 +230,7 @@
     "loanStartCutoffAt": {
       "type": "integer",
       "minimum": 0,
-      "description": "Epoch milliseconds by which the trade's loan must have started. Past it, the trade can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. It overrides the pair's loanStartCutoffPercent. After settlementTime and before maturityTime; needs both. Absent, with no pair default: a tenth of the term before maturityTime."
+      "description": "Epoch milliseconds by which the trade's loan must have started. Past it, the trade can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. It overrides the pair's loanStartCutoffPercent. After settlementTime and no later than maturityTime; needs both. When neither the booking nor the pair sets one, the booking router writes its own default here (a tenth of the term before maturityTime unless configured otherwise). Absent on an older booking, with no pair default: a tenth of the term before maturityTime."
     }
   },
   "required": [
