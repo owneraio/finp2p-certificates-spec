@@ -106,9 +106,9 @@
     },
     "loanStartCutoffPercent": {
       "type": "number",
-      "exclusiveMinimum": 0,
+      "minimum": 0,
       "exclusiveMaximum": 100,
-      "description": "Default for a trade's loanStartCutoffAt: this percentage of the trade's term (maturityTime less settlementTime) before its maturityTime. A trade whose loan has not started by then can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. A booking's own loanStartCutoffAt overrides it. Absent: 10, a tenth of the term."
+      "description": "Default for a trade's loanStartCutoffAt: this percentage of the trade's term (maturityTime less settlementTime) before its maturityTime. 0 puts the cutoff at maturityTime itself. A trade whose loan has not started by then can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. A booking's own loanStartCutoffAt overrides it. Absent: the booking router's default, which it writes into the booking as loanStartCutoffAt (10, a tenth of the term, unless that router is configured otherwise)."
     },
     "collateralMode": {
       "type": "string",
