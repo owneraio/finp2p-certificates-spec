@@ -63,7 +63,7 @@
         ],
         "additionalProperties": false
       },
-      "description": "Securities the lender accepts as collateral, each with its haircut schedule."
+      "description": "Securities the lender accepts as collateral, each with its default haircut. A trade line without a haircut takes this one; a trade line may set its own, higher or lower."
     },
     "haircutConvention": {
       "type": "string",

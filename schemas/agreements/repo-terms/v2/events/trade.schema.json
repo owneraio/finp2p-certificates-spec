@@ -86,7 +86,7 @@
             "type": "number",
             "minimum": 0,
             "maximum": 1,
-            "description": "Fraction (0.02 = 2%)."
+            "description": "Fraction (0.02 = 2%). Overrides the pair's haircut for the asset, higher or lower. Absent: the pair's haircut, which the booking router writes into the booking."
           },
           "quantity": {
             "type": "string",
@@ -100,12 +100,11 @@
           }
         },
         "required": [
-          "assetId",
-          "haircut"
+          "assetId"
         ],
         "additionalProperties": false
       },
-      "description": "Eligible securities and haircuts for THIS trade; a subset of the agreement's eligibleAssets."
+      "description": "Eligible securities and haircuts for THIS trade; a subset of the agreement's eligibleAssets. A line without a haircut takes the pair's."
     },
     "collateralMode": {
       "type": "string",
