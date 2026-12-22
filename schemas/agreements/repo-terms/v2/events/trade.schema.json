@@ -26,15 +26,31 @@
         "assetId": {
           "type": "string",
           "minLength": 1,
-          "description": "FinP2P asset id of the cash: one of the pair's cashAssets, the same on both prices."
+          "description": "FinP2P asset id of the cash: one of the pair's cashAssets. Absent: the default asset of currency, which the booking router writes here."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 code of the cash: a currency of the pair's cashAssets. Alone, the trade settles in that currency's default asset; beside assetId, it is that asset's currency."
         }
       },
       "required": [
-        "amount",
-        "assetId"
+        "amount"
       ],
       "additionalProperties": false,
-      "description": "Leg 1: cash B pays A."
+      "description": "Leg 1: cash B pays A.",
+      "anyOf": [
+        {
+          "required": [
+            "currency"
+          ]
+        },
+        {
+          "required": [
+            "assetId"
+          ]
+        }
+      ]
     },
     "repurchasePrice": {
       "type": "object",
@@ -47,12 +63,16 @@
         "assetId": {
           "type": "string",
           "minLength": 1,
-          "description": "FinP2P asset id of the cash: one of the pair's cashAssets, the same on both prices."
+          "description": "FinP2P asset id of the cash, the same as the purchase price's. Absent: the booking router writes the purchase price's here."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 code of the cash, the same as the purchase price's."
         }
       },
       "required": [
-        "amount",
-        "assetId"
+        "amount"
       ],
       "additionalProperties": false,
       "description": "Leg 2: cash A pays B at maturity."
@@ -136,13 +156,12 @@
             "assetId": {
               "type": "string",
               "minLength": 1,
-              "description": "FinP2P asset id of the cash this side settles on: the trade's cash, as its prices name it."
+              "description": "FinP2P asset id of the cash this side settles on: the trade's cash, as its purchase price names it. Absent: the booking router writes it here."
             }
           },
           "required": [
             "finId",
-            "orgId",
-            "assetId"
+            "orgId"
           ],
           "additionalProperties": false
         },
@@ -163,13 +182,12 @@
             "assetId": {
               "type": "string",
               "minLength": 1,
-              "description": "FinP2P asset id of the cash this side settles on: the trade's cash, as its prices name it."
+              "description": "FinP2P asset id of the cash this side settles on: the trade's cash, as its purchase price names it. Absent: the booking router writes it here."
             }
           },
           "required": [
             "finId",
-            "orgId",
-            "assetId"
+            "orgId"
           ],
           "additionalProperties": false
         }
