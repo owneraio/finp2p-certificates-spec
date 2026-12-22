@@ -30,6 +30,10 @@
             "type": "string",
             "pattern": "^[A-Z]{3}$",
             "description": "ISO 4217 code of the cash."
+          },
+          "default": {
+            "type": "boolean",
+            "description": "True on the asset a booking settles in when it names this currency and no asset. A currency's only asset is its default without it; a currency with several assets marks exactly one."
           }
         },
         "required": [
@@ -38,7 +42,7 @@
         ],
         "additionalProperties": false
       },
-      "description": "The cash assets the pair's trades settle in, consented with the terms, each with its currency. A trade names one of them on both prices and both settlement accounts. An asset is listed once, and a currency once, so a venue that knows only the currency of a booking finds its asset here; the facade refuses a list that repeats either. Fixed for the pair's life."
+      "description": "The cash assets the pair's trades settle in, consented with the terms, each with its currency. A currency may have several assets, one of them its default. A trade names its currency, one of these assets, or both: a booking with only the currency settles in that currency's default, which the booking router writes into the booking. An asset is listed once, and a currency has one default; the facade refuses a list that breaks either. Fixed for the pair's life."
     },
     "eligibleAssets": {
       "type": "array",
