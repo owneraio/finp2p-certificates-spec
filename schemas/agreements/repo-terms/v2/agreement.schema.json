@@ -30,6 +30,10 @@
             "type": "string",
             "pattern": "^[A-Z]{3}$",
             "description": "ISO 4217 code of the cash."
+          },
+          "default": {
+            "type": "boolean",
+            "description": "True on the asset a booking settles in when it names this currency and no asset. A currency's only asset is its default without it; a currency with several assets marks exactly one."
           }
         },
         "required": [
@@ -38,7 +42,7 @@
         ],
         "additionalProperties": false
       },
-      "description": "The cash assets the pair's trades settle in, consented with the terms, each with its currency. A trade names one of them on both prices and both settlement accounts. An asset is listed once, and a currency once, so a venue that knows only the currency of a booking finds its asset here; the facade refuses a list that repeats either. Fixed for the pair's life."
+      "description": "The cash assets the pair's trades settle in, consented with the terms, each with its currency. A currency may have several assets, one of them its default. A trade names its currency, one of these assets, or both: a booking with only the currency settles in that currency's default, which the booking router writes into the booking. An asset is listed once, and a currency has one default; the facade refuses a list that breaks either. Fixed for the pair's life."
     },
     "eligibleAssets": {
       "type": "array",
@@ -63,7 +67,7 @@
         ],
         "additionalProperties": false
       },
-      "description": "Securities the lender accepts as collateral, each with its haircut schedule."
+      "description": "Securities the lender accepts as collateral, each with its default haircut. A trade line without a haircut takes this one; a trade line may set its own, higher or lower."
     },
     "haircutConvention": {
       "type": "string",
@@ -106,9 +110,9 @@
     },
     "loanStartCutoffPercent": {
       "type": "number",
-      "exclusiveMinimum": 0,
+      "minimum": 0,
       "exclusiveMaximum": 100,
-      "description": "Default for a trade's loanStartCutoffAt: this percentage of the trade's term (maturityTime less settlementTime) before its maturityTime. A trade whose loan has not started by then can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. A booking's own loanStartCutoffAt overrides it. Absent: 10, a tenth of the term."
+      "description": "Default for a trade's loanStartCutoffAt: this percentage of the trade's term (maturityTime less settlementTime) before its maturityTime. 0 puts the cutoff at maturityTime itself. A trade whose loan has not started by then can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. A booking's own loanStartCutoffAt overrides it. Absent: the booking router's default, which it writes into the booking as loanStartCutoffAt (10, a tenth of the term, unless that router is configured otherwise)."
     },
     "collateralMode": {
       "type": "string",
