@@ -19,7 +19,7 @@
               "overdue",
               "delay"
             ],
-            "description": "What kind of problem it is: an exception, a trade-blocked (a block or a note, resumed or not), an event-overdue, or a delay: the loan opened more than 3 minutes after its settlementTime, or its term ran more than 3 minutes longer or shorter than booked."
+            "description": "What kind of problem it is: an exception, a trade-blocked (a block or a note, resumed or not), an event-overdue, or a delay: the loan's opening leg completed more than 3 minutes after its settlementTime (a late start), or its closing leg more than 3 minutes after its maturityTime (a late end). Each leg is listed once: a late start is not listed again as the shorter term it causes."
           },
           "eventId": {
             "type": "string",
