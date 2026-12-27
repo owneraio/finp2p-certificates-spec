@@ -75,19 +75,6 @@
         "fraction"
       ]
     },
-    "limits": {
-      "type": "object",
-      "properties": {
-        "maxOpenTrades": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "Checked by the apps, not by a guard: guards cannot count open trades cheaply."
-        }
-      },
-      "required": [],
-      "additionalProperties": false,
-      "description": "Operational limits. There is no basket limit: each trade has its own basket."
-    },
     "cancelDeadlineBeforeSettlement": {
       "type": "integer",
       "minimum": 0,
