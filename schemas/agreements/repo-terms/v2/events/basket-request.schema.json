@@ -18,7 +18,7 @@
     "collateralAgreementAddress": {
       "type": "string",
       "minLength": 1,
-      "description": "On a pair that names its collateral agreement: the agreement the creation takes."
+      "description": "On a trade that takes one of the pair's listed collateral accounts: the account the creation takes."
     }
   },
   "required": [

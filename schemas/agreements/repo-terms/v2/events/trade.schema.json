@@ -135,6 +135,15 @@
       ],
       "description": "Where the collateral sits for the term: delivered into the receiver's account by the loan plan (direct), or moved into the trade's provisioned container (controlled, the basket shape). An external pair (external) holds the collateral on the calculation agent's own platform: FinP2P sees only the basket token it registers and the cash."
     },
+    "collateralAccount": {
+      "type": "string",
+      "minLength": 1,
+      "description": "On a pair that lists its collateral accounts (collateralPlatform.collateralAccounts): the address of the listed account this trade's collateral is held in. A booking that names none and does not ask for an account of its own takes the pair's default, which the booking router writes here, so every router reads the same account whatever the default is read as later. Not allowed with newCollateralAccount."
+    },
+    "newCollateralAccount": {
+      "type": "boolean",
+      "description": "True on a trade that takes none of the pair's listed collateral accounts: an account is opened on the platform for this trade alone, as on a pair that lists none. Not allowed with collateralAccount."
+    },
     "settlement": {
       "type": "object",
       "description": "The cash accounts the legs settle on; what the settlement plan is built from.",
@@ -260,5 +269,16 @@
     "closeDate",
     "collateral"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "not": {
+    "required": [
+      "collateralAccount",
+      "newCollateralAccount"
+    ],
+    "properties": {
+      "newCollateralAccount": {
+        "const": true
+      }
+    }
+  }
 }
