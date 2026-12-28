@@ -172,7 +172,11 @@
               }
             }
           },
-          "description": "Collateral accounts created on the platform before the pair, e.g. ones the platform operator has already whitelisted, consented with the terms. A trade's booking names one of them (collateralAccount), takes the default when it names none, or asks for an account of its own (newCollateralAccount). The trade's basket asset binds to the account it takes instead of opening a new one, and an account holds one trade at a time: a booking is refused while an earlier trade still holds the account it would take. Trades on different accounts run side by side. An address is listed once and the list has one default; the facade refuses a list that breaks either. When absent, each trade opens its own account. Fixed for the pair's life."
+          "description": "Collateral accounts created on the platform before the pair, e.g. ones the platform operator has already whitelisted, consented with the terms. A trade's booking names one of them (collateralAccount), takes the default when it names none, or, where allowNewCollateralAccounts is true, asks for an account of its own (newCollateralAccount). The trade's basket asset binds to the account it takes instead of opening a new one, and an account holds one trade at a time: a booking is refused while an earlier trade still holds the account it would take. Trades on different accounts run side by side. An address is listed once and the list has one default; the facade refuses a list that breaks either. When absent, each trade opens its own account. Fixed for the pair's life."
+        },
+        "allowNewCollateralAccounts": {
+          "type": "boolean",
+          "description": "On a pair that lists its collateral accounts: true lets a booking ask for an account opened for that trade alone (newCollateralAccount) instead of one of the listed accounts. Absent or false: every trade takes a listed account, and such a booking is refused. Without collateralAccounts every trade opens its own account anyway, and this field is not allowed. Fixed for the pair's life."
         },
         "parameters": {
           "type": "object",
@@ -209,8 +213,21 @@
               "standard": false,
               "currency": false,
               "collateralAccounts": false,
-              "parameters": false
+              "parameters": false,
+              "allowNewCollateralAccounts": false
             }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "allowNewCollateralAccounts"
+            ]
+          },
+          "then": {
+            "required": [
+              "collateralAccounts"
+            ]
           }
         }
       ]

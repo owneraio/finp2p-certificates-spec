@@ -142,7 +142,7 @@
     },
     "newCollateralAccount": {
       "type": "boolean",
-      "description": "True on a trade that takes none of the pair's listed collateral accounts: an account is opened on the platform for this trade alone, as on a pair that lists none. Not allowed with collateralAccount."
+      "description": "True on a trade that takes none of the pair's listed collateral accounts: an account is opened on the platform for this trade alone, as on a pair that lists none. Only on a pair whose collateralPlatform.allowNewCollateralAccounts is true. Not allowed with collateralAccount."
     },
     "settlement": {
       "type": "object",
