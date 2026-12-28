@@ -75,19 +75,6 @@
         "fraction"
       ]
     },
-    "limits": {
-      "type": "object",
-      "properties": {
-        "maxOpenTrades": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "Checked by the apps, not by a guard: guards cannot count open trades cheaply."
-        }
-      },
-      "required": [],
-      "additionalProperties": false,
-      "description": "Operational limits. There is no basket limit: each trade has its own basket."
-    },
     "cancelDeadlineBeforeSettlement": {
       "type": "integer",
       "minimum": 0,
@@ -112,7 +99,7 @@
       "type": "number",
       "minimum": 0,
       "exclusiveMaximum": 100,
-      "description": "Default for a trade's loanStartCutoffAt: this percentage of the trade's term (maturityTime less settlementTime) before its maturityTime. 0 puts the cutoff at maturityTime itself. A trade whose loan has not started by then can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. A booking's own loanStartCutoffAt overrides it. Absent: the booking router's default, which it writes into the booking as loanStartCutoffAt (10, a tenth of the term, unless that router is configured otherwise)."
+      "description": "Default for a trade's loanStartCutoffAt: this percentage of the trade's term (maturityTime less settlementTime) before its maturityTime. 0 puts the cutoff at maturityTime itself. A trade whose loan has not started by then can no longer run: it is not booked, the pledger raises its loan failure instead of starting the loan, and the receiver, seeing no execution-started, raises loan-not-started. A booking's own loanStartCutoffAt overrides it. Absent: the booking router's default, which it writes into the booking as loanStartCutoffAt (0, the maturity itself, unless that router is configured otherwise)."
     },
     "collateralMode": {
       "type": "string",
